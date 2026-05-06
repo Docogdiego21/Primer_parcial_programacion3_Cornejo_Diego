@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Store – Panel Admin</title>
+  <link rel="stylesheet" href="../../../../src/style.css"/>
+  <style>
+    .admin-hero {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .admin-hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: .5rem; }
+    .admin-hero p { font-size: 1.1rem; opacity: .9; }
+    .admin-hero .badge-admin { background: rgba(255,255,255,.25); color: #fff; margin-bottom: 1rem; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .admin-stat { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .admin-stat .stat-icon { font-size: 2.5rem; }
+    .admin-stat .stat-value { font-size: 2rem; font-weight: 800; color: var(--brand); }
+    .admin-stat .stat-label { color: var(--text-muted); font-size: .9rem; }
+    .section-title { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+    .product-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .product-table th, .product-table td { padding: .85rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .product-table th { background: var(--surface2); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+    .product-table tr:last-child td { border-bottom: none; }
+    .product-table img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--radius-sm); }
+    .role-chip { background: #fef3c7; color: #92400e; padding: .25rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">🍔 <span>Food Store</span></div>
+    <div class="navbar-actions">
+      <span id="user-info" class="text-muted"></span>
+      <span class="role-chip">🔧 Admin</span>
+      <a href="../../store/home/home.html" class="btn btn-outline btn-sm">Ver Tienda</a>
+      <button class="btn btn-ghost btn-sm" id="btn-logout">Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <div class="admin-hero">
+    <div class="badge badge-admin">Panel de Administración</div>
+    <h1 id="greeting">Hola, Admin 👋</h1>
+    <p>Desde aquí podés gestionar todo el contenido de Food Store.</p>
+  </div>
+
+  <div class="container">
+    <div class="admin-grid" id="stats-grid"></div>
+    <h2 class="section-title">📦 Productos del catálogo</h2>
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="products-body"></tbody>
+    </table>
+    <div style="height:3rem;"></div>
+  </div>
+
+  <div class="toast-container" id="toasts"></div>
+  <script type="module" src="./admin.ts"></script>
+</body>
+</html>

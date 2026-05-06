@@ -34,7 +34,7 @@ bash# Instalar pnpm globalmente (si no lo tenés)
 npm install -g pnpm
 Pasos
 bash# 1. Clonar el repositorio
-git clone https://github.com/TU_USUARIO/TU_REPO.git
+git clone https://github.com/Docogdiego21/Primer_parcial_programacion3_Cornejo_Diego
 cd proteger_rutas
 
 # 2. Instalar dependencias
